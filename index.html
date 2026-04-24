@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Creature</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #f1dfbf;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+    }
+
+    svg {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      background: #f1dfbf;
+      touch-action: none;
+    }
+
+    #pet {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #creature {
+      will-change: transform;
+    }
+
+    #ground-shadow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: shadow-pulse 1.8s ease-in-out infinite;
+    }
+
+    .pixel {
+      shape-rendering: crispEdges;
+    }
+
+    .eye-pair {
+      --look-x: 0px;
+      --look-y: 0px;
+      transform: translate(var(--look-x), var(--look-y));
+      transition: transform 160ms steps(3, end);
+    }
+
+    .eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blink 6.4s steps(1, end) infinite;
+    }
+
+    .mouth-set {
+      opacity: 0;
+      transition: opacity 80ms steps(1, end);
+    }
+
+    .mouth-idle {
+      animation: idle-mouth 7.2s steps(1, end) infinite;
+    }
+
+    .mouth-smile {
+      animation: smile-mouth 7.2s steps(1, end) infinite;
+    }
+
+    .mouth-open {
+      animation: open-mouth 7.2s steps(1, end) infinite;
+    }
+
+    #pet.mood-happy .mouth-set,
+    #pet.mood-wow .mouth-set,
+    #pet.mood-sleepy .mouth-set {
+      animation: none;
+      opacity: 0;
+    }
+
+    #pet.mood-happy .mouth-smile,
+    #pet.mood-wow .mouth-open,
+    #pet.mood-sleepy .mouth-sleepy {
+      opacity: 1;
+    }
+
+    #pet.mood-happy .eye {
+      animation: none;
+      transform: scaleY(0.58);
+    }
+
+    #pet.mood-wow .eye {
+      animation: none;
+      transform: scale(1.08);
+    }
+
+    #pet.mood-sleepy .eye {
+      animation: none;
+      transform: scaleY(0.18);
+    }
+
+    @keyframes blink {
+      0%,
+      4%,
+      7%,
+      46%,
+      49%,
+      100% {
+        transform: scaleY(1);
+      }
+
+      5%,
+      6%,
+      47%,
+      48% {
+        transform: scaleY(0.12);
+      }
+    }
+
+    @keyframes idle-mouth {
+      0%,
+      18%,
+      42%,
+      76%,
+      100% {
+        opacity: 1;
+      }
+
+      19%,
+      41%,
+      77%,
+      99% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes smile-mouth {
+      0%,
+      18%,
+      42%,
+      76%,
+      100% {
+        opacity: 0;
+      }
+
+      19%,
+      33%,
+      77%,
+      90% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes open-mouth {
+      0%,
+      33%,
+      90%,
+      100% {
+        opacity: 0;
+      }
+
+      34%,
+      41%,
+      91%,
+      99% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes shadow-pulse {
+      0%,
+      100% {
+        transform: scaleX(0.94);
+        opacity: 0.1;
+      }
+
+      50% {
+        transform: scaleX(1.08);
+        opacity: 0.16;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg id="pet" class="mood-idle" viewBox="0 0 1254 1254" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pixel style golden pet moving on a wooden floor">
+    <defs>
+      <path id="gold-body" d="
+        M 536 260
+        L 596 260
+        L 596 282
+        L 642 282
+        L 642 304
+        L 666 304
+        L 666 326
+        L 712 326
+        L 712 370
+        L 736 370
+        L 736 392
+        L 712 392
+        L 712 414
+        L 688 414
+        L 688 590
+        L 714 590
+        L 714 612
+        L 760 612
+        L 760 590
+        L 808 590
+        L 808 568
+        L 832 568
+        L 832 524
+        L 856 524
+        L 856 568
+        L 880 568
+        L 880 590
+        L 928 590
+        L 928 612
+        L 976 612
+        L 976 590
+        L 1000 590
+        L 1000 568
+        L 1024 568
+        L 1024 590
+        L 1048 590
+        L 1048 612
+        L 1120 612
+        L 1120 590
+        L 1144 590
+        L 1144 568
+        L 1168 568
+        L 1168 590
+        L 1192 590
+        L 1192 612
+        L 1240 612
+        L 1240 438
+        L 1216 438
+        L 1216 350
+        L 1240 350
+        L 1240 326
+        L 1264 326
+        L 1264 304
+        L 1288 304
+        L 1288 282
+        L 1328 282
+        L 1328 260
+        L 1376 260
+        L 1376 238
+        L 1404 238
+        L 1404 216
+        L 1428 216
+        L 1428 260
+        L 1474 260
+        L 1474 306
+        L 1498 306
+        L 1498 522
+        L 1535 522
+        L 1535 548
+        L 1565 548
+        L 1565 590
+        L 1595 590
+        L 1595 635
+        L 1625 635
+        L 1625 688
+        L 1655 688
+        L 1655 740
+        L 1628 740
+        L 1628 765
+        L 1655 765
+        L 1655 930
+        L 1628 930
+        L 1628 988
+        L 1600 988
+        L 1600 1115
+        L 1572 1115
+        L 1572 1170
+        L 1540 1170
+        L 1540 1215
+        L 1588 1215
+        L 1588 1305
+        L 1548 1305
+        L 1548 1380
+        L 1492 1380
+        L 1492 1425
+        L 1440 1425
+        L 1440 1450
+        L 1290 1450
+        L 1290 1508
+        L 1225 1508
+        L 1225 1532
+        L 720 1532
+        L 720 1508
+        L 640 1508
+        L 640 1480
+        L 575 1480
+        L 575 1450
+        L 525 1450
+        L 525 1420
+        L 470 1420
+        L 470 1325
+        L 445 1325
+        L 445 1245
+        L 470 1245
+        L 470 1200
+        L 505 1200
+        L 505 1170
+        L 475 1170
+        L 475 1135
+        L 445 1135
+        L 445 1090
+        L 420 1090
+        L 420 1040
+        L 400 1040
+        L 400 990
+        L 378 990
+        L 378 742
+        L 405 742
+        L 405 688
+        L 432 688
+        L 432 638
+        L 458 638
+        L 458 590
+        L 488 590
+        L 488 548
+        L 520 548
+        L 520 520
+        L 535 520
+        L 535 500
+        L 512 500
+        L 512 326
+        L 536 326
+        Z" />
+
+      <path id="black-bangs" d="
+        M 688 414
+        L 712 414
+        L 712 392
+        L 736 392
+        L 736 370
+        L 712 370
+        L 712 326
+        L 736 326
+        L 736 304
+        L 760 304
+        L 760 326
+        L 784 326
+        L 784 348
+        L 808 348
+        L 808 326
+        L 880 326
+        L 880 306
+        L 1136 306
+        L 1136 326
+        L 1216 326
+        L 1216 350
+        L 1240 350
+        L 1216 350
+        L 1216 438
+        L 1240 438
+        L 1240 612
+        L 1192 612
+        L 1192 590
+        L 1168 590
+        L 1168 568
+        L 1144 568
+        L 1144 590
+        L 1120 590
+        L 1120 612
+        L 1048 612
+        L 1048 590
+        L 1024 590
+        L 1024 568
+        L 1000 568
+        L 1000 590
+        L 976 590
+        L 976 612
+        L 928 612
+        L 928 590
+        L 880 590
+        L 880 568
+        L 856 568
+        L 856 524
+        L 832 524
+        L 832 568
+        L 808 568
+        L 808 590
+        L 760 590
+        L 760 612
+        L 714 612
+        L 714 590
+        L 688 590
+        Z" />
+
+      <clipPath id="body-clip">
+        <use href="#gold-body"></use>
+      </clipPath>
+
+      <linearGradient id="gold-base" x1="480" y1="218" x2="1510" y2="1510" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffd997"></stop>
+        <stop offset="0.22" stop-color="#f2c77f"></stop>
+        <stop offset="0.58" stop-color="#d9a85a"></stop>
+        <stop offset="1" stop-color="#f0c681"></stop>
+      </linearGradient>
+
+      <radialGradient id="soft-center" cx="50%" cy="47%" r="70%">
+        <stop offset="0" stop-color="#f6d28d" stop-opacity="0.72"></stop>
+        <stop offset="0.46" stop-color="#efbf72" stop-opacity="0.35"></stop>
+        <stop offset="1" stop-color="#8c5f28" stop-opacity="0.3"></stop>
+      </radialGradient>
+
+      <linearGradient id="bottom-warmth" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff0b6" stop-opacity="0"></stop>
+        <stop offset="0.72" stop-color="#c58a42" stop-opacity="0.2"></stop>
+        <stop offset="1" stop-color="#ffe0a0" stop-opacity="0.45"></stop>
+      </linearGradient>
+
+      <filter id="grain" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="4" seed="33" result="noise"></feTurbulence>
+        <feColorMatrix in="noise" type="matrix" values="
+          0.75 0    0    0 0.62
+          0    0.55 0    0 0.43
+          0    0    0.26 0 0.18
+          0    0    0    0.22 0" result="warm-noise"></feColorMatrix>
+        <feBlend in="SourceGraphic" in2="warm-noise" mode="soft-light"></feBlend>
+      </filter>
+
+      <filter id="soft-edge" x="-8%" y="-8%" width="116%" height="116%">
+        <feDropShadow dx="0" dy="0" stdDeviation="1.1" flood-color="#080808" flood-opacity="0.85"></feDropShadow>
+      </filter>
+    </defs>
+
+    <image href="assets/room-bg.png" x="0" y="0" width="1254" height="1254" preserveAspectRatio="xMidYMid meet"></image>
+
+    <g id="creature" transform="translate(640 1050) scale(0.25) translate(-1024 -1532)">
+      <ellipse id="ground-shadow" cx="1024" cy="1510" rx="520" ry="34" fill="#000" class="pixel"></ellipse>
+
+      <use href="#gold-body" fill="none" stroke="#000" stroke-width="58" stroke-linejoin="miter" stroke-linecap="square" class="pixel"></use>
+      <use href="#black-bangs" fill="#000" class="pixel"></use>
+
+      <g clip-path="url(#body-clip)" class="pixel" filter="url(#soft-edge)">
+        <rect width="2048" height="1536" fill="url(#gold-base)"></rect>
+        <rect width="2048" height="1536" fill="url(#soft-center)" opacity="0.74"></rect>
+        <rect width="2048" height="1536" fill="url(#bottom-warmth)" opacity="0.7"></rect>
+        <rect width="2048" height="1536" fill="#d9ad66" opacity="0.28" filter="url(#grain)"></rect>
+      </g>
+
+      <use href="#gold-body" fill="none" stroke="#f6cf8a" stroke-width="1.3" opacity="0.28" class="pixel"></use>
+      <use href="#gold-body" fill="none" stroke="#7f5a2b" stroke-width="2" opacity="0.18" class="pixel"></use>
+
+      <g id="eyes" class="eye-pair pixel">
+        <rect x="758" y="766" width="78" height="78" fill="#000" class="eye"></rect>
+        <rect x="1162" y="766" width="78" height="78" fill="#000" class="eye"></rect>
+      </g>
+
+      <g id="mouth" class="pixel" fill="#000">
+        <g class="mouth-set mouth-idle">
+          <rect x="974" y="958" width="100" height="22"></rect>
+        </g>
+
+        <g class="mouth-set mouth-smile">
+          <rect x="936" y="942" width="38" height="22"></rect>
+          <rect x="974" y="964" width="100" height="22"></rect>
+          <rect x="1074" y="942" width="38" height="22"></rect>
+        </g>
+
+        <g class="mouth-set mouth-open">
+          <rect x="984" y="940" width="80" height="64"></rect>
+        </g>
+
+        <g class="mouth-set mouth-sleepy">
+          <rect x="954" y="958" width="140" height="18"></rect>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <script>
+    (() => {
+      const pet = document.getElementById('pet');
+      const creature = document.getElementById('creature');
+      const eyes = document.getElementById('eyes');
+      const moods = ['mood-idle', 'mood-happy', 'mood-wow', 'mood-sleepy'];
+      const modelAnchor = { x: 1024, y: 1532 };
+      const bounds = {
+        minX: 250,
+        maxX: 1004,
+        minY: 850,
+        maxY: 1176
+      };
+      const state = {
+        x: 640,
+        y: 1050,
+        targetX: 840,
+        targetY: 980,
+        waitUntil: 0,
+        speedBoost: 0
+      };
+      let moodIndex = 0;
+      let returnTimer = 0;
+      let lastPointerMove = 0;
+      let lastFrame = 0;
+      let nextGlanceAt = 0;
+
+      const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+      const randomBetween = (min, max) => min + Math.random() * (max - min);
+      const depthAt = (y) => clamp((y - bounds.minY) / (bounds.maxY - bounds.minY), 0, 1);
+      const scaleAt = (y) => 0.18 + depthAt(y) * 0.11;
+      const setLook = (x, y) => {
+        eyes.style.setProperty('--look-x', `${Math.round(x)}px`);
+        eyes.style.setProperty('--look-y', `${Math.round(y)}px`);
+      };
+
+      const setMood = (index) => {
+        pet.classList.remove(...moods);
+        moodIndex = index;
+        pet.classList.add(moods[moodIndex]);
+      };
+
+      const setTarget = (x, y) => {
+        state.targetX = clamp(x, bounds.minX, bounds.maxX);
+        state.targetY = clamp(y, bounds.minY, bounds.maxY);
+        state.waitUntil = 0;
+      };
+
+      const pickTarget = () => {
+        setTarget(
+          randomBetween(bounds.minX, bounds.maxX),
+          randomBetween(bounds.minY, bounds.maxY)
+        );
+      };
+
+      const pointerToSvg = (event) => {
+        const point = pet.createSVGPoint();
+        const matrix = pet.getScreenCTM();
+        point.x = event.clientX;
+        point.y = event.clientY;
+        return matrix ? point.matrixTransform(matrix.inverse()) : { x: state.x, y: state.y };
+      };
+
+      window.addEventListener('pointermove', (event) => {
+        const box = creature.getBoundingClientRect();
+        const centerX = box.left + box.width / 2;
+        const centerY = box.top + box.height * 0.55;
+        lastPointerMove = Date.now();
+        setLook(
+          clamp((event.clientX - centerX) / 26, -24, 24),
+          clamp((event.clientY - centerY) / 32, -18, 18)
+        );
+      });
+
+      pet.addEventListener('pointerdown', (event) => {
+        const point = pointerToSvg(event);
+        setTarget(point.x, point.y);
+        state.speedBoost = 140;
+        setMood((moodIndex + 1) % moods.length);
+        window.clearTimeout(returnTimer);
+        returnTimer = window.setTimeout(() => setMood(0), 2600);
+      });
+
+      const autoLook = (time, dx, dy, distance) => {
+        if (Date.now() - lastPointerMove < 1200) {
+          return;
+        }
+
+        if (distance > 40) {
+          setLook(clamp(dx / 20, -22, 22), clamp(dy / 32, -16, 16));
+          return;
+        }
+
+        if (time > nextGlanceAt) {
+          const looks = [
+            [0, 0],
+            [-18, -5],
+            [18, -3],
+            [8, 12],
+            [-10, 8]
+          ];
+          const [x, y] = looks[Math.floor(Math.random() * looks.length)];
+          setLook(x, y);
+          nextGlanceAt = time + randomBetween(650, 1500);
+        }
+      };
+
+      const move = (time = 0) => {
+        const dt = Math.min((time - lastFrame) / 1000 || 0, 0.04);
+        lastFrame = time;
+
+        let dx = state.targetX - state.x;
+        let dy = state.targetY - state.y;
+        let distance = Math.hypot(dx, dy);
+
+        if (distance < 14) {
+          if (!state.waitUntil) {
+            state.waitUntil = time + randomBetween(420, 1500);
+          }
+
+          if (time > state.waitUntil) {
+            pickTarget();
+            state.speedBoost = randomBetween(0, 70);
+            state.waitUntil = 0;
+          }
+
+          dx = state.targetX - state.x;
+          dy = state.targetY - state.y;
+          distance = Math.hypot(dx, dy);
+        } else {
+          const depth = depthAt(state.y);
+          const speed = 72 + depth * 42 + state.speedBoost;
+          state.x += (dx / distance) * speed * dt;
+          state.y += (dy / distance) * speed * dt;
+          state.speedBoost = Math.max(0, state.speedBoost - 110 * dt);
+        }
+
+        const walking = distance > 18;
+        const scale = scaleAt(state.y);
+        const bob = walking ? Math.sin(time / 95) * 10 : Math.sin(time / 520) * 5;
+        const squash = walking ? Math.sin(time / 95) * 0.018 : Math.sin(time / 520) * 0.006;
+        const scaleX = scale * (1 + Math.abs(squash));
+        const scaleY = scale * (1 - squash);
+        const lean = walking ? clamp(dx / 170, -5, 5) : Math.sin(time / 900) * 1.2;
+
+        creature.setAttribute(
+          'transform',
+          `translate(${state.x.toFixed(1)} ${(state.y + bob).toFixed(1)}) rotate(${lean.toFixed(2)}) scale(${scaleX.toFixed(4)} ${scaleY.toFixed(4)}) translate(${-modelAnchor.x} ${-modelAnchor.y})`
+        );
+
+        autoLook(time, dx, dy, distance);
+        window.requestAnimationFrame(move);
+      };
+
+      pickTarget();
+      window.requestAnimationFrame(move);
+    })();
+  </script>
+</body>
+</html>
